@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Career Compass</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #ffffff;
+  --surface-2: #f0efeb;
+  --border: #e2e0da;
+  --text: #191919;
+  --text-2: #5c5c5c;
+  --grid: #e6e4de;
+  --s1: #257de0;          /* series: current */
+  --s2: #f47230;          /* series: target / emerging */
+  --q-dd: #e8f1fc;        /* quadrant tints (neutral-ish, position carries meaning) */
+  --q-am: #fdf0e8;
+  --q-de: #f3f2ef;
+  --q-dv: #eaf7f2;
+  --accent: #1b64be;
+  --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg: #111111; --surface: #191919; --surface-2: #222222; --border: #2e2e2e;
+    --text: #efefef; --text-2: #9c9c9c; --grid: #2f2f2f;
+    --s1: #338ced; --s2: #e76624;
+    --q-dd: #14243a; --q-am: #33200f; --q-de: #232323; --q-dv: #0f2a22;
+    --accent: #6aabf1;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #111111; --surface: #191919; --surface-2: #222222; --border: #2e2e2e;
+  --text: #efefef; --text-2: #9c9c9c; --grid: #2f2f2f;
+  --s1: #338ced; --s2: #e76624;
+  --q-dd: #14243a; --q-am: #33200f; --q-de: #232323; --q-dv: #0f2a22;
+  --accent: #6aabf1;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { max-width: 1120px; margin: 0 auto; padding: 32px 16px 64px; }
+header.top { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.eyebrow { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); margin: 0 0 6px; }
+h1 { font-size: clamp(24px, 4vw, 34px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.01em; }
+h2 { font-size: 18px; margin: 0 0 4px; }
+.sub { color: var(--text-2); margin: 0; }
+.tools { display: flex; gap: 8px; }
+button {
+  font: inherit; font-size: 13px; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; cursor: pointer;
+}
+button:hover { background: var(--surface-2); }
+button[aria-pressed="true"] { background: var(--text); color: var(--bg); border-color: var(--text); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px; box-shadow: var(--shadow); }
+.note { color: var(--text-2); font-size: 13px; margin: 0 0 12px; }
+section { margin-top: 20px; }
+.hero { margin-top: 24px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+.hero .headline { font-size: 20px; line-height: 1.4; margin: 0 0 14px; font-weight: 600; }
+.hero ul { margin: 0; padding-inline-start: 20px; }
+.hero li { margin: 6px 0; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 20px; }
+.stat .v { font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+.stat .k { color: var(--text-2); font-size: 13px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.legend { display: flex; gap: 14px; font-size: 13px; color: var(--text-2); flex-wrap: wrap; margin-bottom: 8px; }
+.legend i { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-inline-end: 6px; }
+.legend i.dash { background: none; border-top: 2px dashed var(--s2); height: 0; }
+svg { display: block; width: 100%; height: auto; overflow: visible; direction: ltr; }
+svg text { fill: var(--text-2); font-size: 11px; }
+svg .lbl { fill: var(--text); font-size: 11.5px; }
+svg .qlbl { fill: var(--text); font-size: 12px; font-weight: 600; }
+svg .qhint { fill: var(--text-2); font-size: 10.5px; }
+.mark { cursor: pointer; }
+.mark:hover, .mark:focus { outline: none; }
+.mark:focus circle, .mark:hover circle { stroke-width: 3; }
+.roadmap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.col h3 { font-size: 14px; margin: 0 0 10px; color: var(--text-2); text-transform: uppercase; letter-spacing: .06em; }
+.move { border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 12px; background: var(--surface); }
+.move h4 { margin: 0 0 6px; font-size: 15px; }
+.move p { margin: 0 0 8px; color: var(--text-2); font-size: 14px; }
+.move ol { margin: 0 0 8px; padding-inline-start: 18px; font-size: 14px; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { white-space: nowrap; font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border); }
+.chip.q { color: var(--text); }
+.filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.tablewrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: start; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-size: 12px; color: var(--text-2); font-weight: 600; cursor: pointer; white-space: nowrap; user-select: none; }
+td.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.dots { letter-spacing: 1px; white-space: nowrap; }
+.dots b { color: var(--s1); }
+.dots s { text-decoration: none; color: var(--grid); }
+.ev { color: var(--text-2); font-size: 13px; }
+.list2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.item { padding: 12px 0; border-bottom: 1px solid var(--border); }
+.item:last-child { border-bottom: 0; }
+.item strong { display: block; }
+.item span { color: var(--text-2); font-size: 14px; }
+.up { color: #0a8a1f; } .down { color: #c43334; }
+:root[data-theme="dark"] .up { color: #3ccb52; } :root[data-theme="dark"] .down { color: #eb6263; }
+.tip {
+  position: fixed; pointer-events: none; z-index: 10; max-width: 300px;
+  background: var(--text); color: var(--bg); border-radius: 8px; padding: 10px 12px; font-size: 13px;
+  opacity: 0; transition: opacity .1s; box-shadow: 0 6px 24px rgba(0,0,0,.2);
+}
+.tip strong { display: block; margin-bottom: 4px; }
+footer { margin-top: 28px; color: var(--text-2); font-size: 13px; }
+footer a { color: var(--accent); }
+.empty { padding: 60px 16px; text-align: center; color: var(--text-2); }
+.hidden { display: none !important; }
+@media (max-width: 860px) {
+  .hero, .grid2, .roadmap, .list2 { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+}
+@media print {
+  body { background: #fff; }
+  .tools, .filters { display: none; }
+  .card { box-shadow: none; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="empty">No data. Render this template with scripts/render.py.</div></div>
+<div class="tip" id="tip" role="tooltip"></div>
+
+<script>
+const DATA = /*__COMPASS_DATA__*/null;
+
+const EN = {
+  title: "Career Compass", generated_on: "Generated on", key_insights: "Key insights", positioning: "Your positioning",
+  stat_skills: "Skills mapped", stat_avg_level: "Average level", stat_exposed: "Highly AI-exposed", stat_emerging: "Emerging skills",
+  radar_title: "Skills by area", radar_note: "Average level per area, today and 36-month target (0 to 5).",
+  current: "Current", target: "Target",
+  matrix_title: "Level vs AI exposure", matrix_note: "Each dot is a skill. Hover for details.",
+  axis_exposure: "AI exposure", axis_level: "Your level",
+  q_double_down: "Double down", q_amplify: "Amplify", q_delegate: "Delegate", q_develop: "Develop",
+  q_double_down_hint: "Strong and hard to automate", q_amplify_hint: "Strong, AI is catching up: direct it",
+  q_delegate_hint: "Let AI do it, verify the result", q_develop_hint: "Valuable and human: invest",
+  roadmap_title: "Roadmap", m6: "6 months", m12: "12 months", m36: "36 months",
+  effort: "Effort", effort_low: "low", effort_medium: "medium", effort_high: "high",
+  stop_doing_title: "Stop doing", emerging_title: "Emerging skills to build",
+  changes_title: "Changes since last assessment", previous: "Previous", delta: "Change", new: "new",
+  table_title: "All skills", filter_all: "All", skill: "Skill", area: "Area", level: "Level", exposure: "AI exposure",
+  horizon: "Horizon", confidence: "Confidence", evidence: "Evidence", quadrant: "Quadrant",
+  exposure_automate: "Automate", exposure_augment: "Augment", exposure_human_core: "Human core",
+  conf_high: "high", conf_medium: "medium", conf_low: "low",
+  method_title: "Method and limits", disclaimer: "A reflection tool, not a prediction. Estimates carry uncertainty.",
+  theme: "Theme", print: "Print", view_table: "Table", view_chart: "Chart"
+};
+
+(function () {
+  if (!DATA) return;
+  const L = Object.assign({}, EN, DATA.labels || {});
+  const meta = DATA.meta || {};
+  const skills = (DATA.skills || []).slice();
+  const areas = DATA.areas || [];
+  const areaLabel = Object.fromEntries(areas.map(a => [a.id, a.label]));
+  const held = skills.filter(s => !s.emerging);
+  const emerging = skills.filter(s => s.emerging);
+  const QUADS = ["double_down", "amplify", "develop", "delegate"];
+
+  document.documentElement.lang = meta.lang || "en";
+  document.documentElement.dir = meta.dir || "ltr";
+  document.title = (L.title || "Career Compass") + (meta.person_headline ? " | " + meta.person_headline : "");
+
+  try { const t = localStorage.getItem("cc-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const fmt = (n, d = 1) => new Intl.NumberFormat(meta.lang || undefined, { maximumFractionDigits: d, minimumFractionDigits: d }).format(n);
+  const fmtDate = d => { try { return new Intl.DateTimeFormat(meta.lang || undefined, { dateStyle: "long" }).format(new Date(d + "T12:00:00")); } catch (e) { return d; } };
+  const expo = s => s.ai ? L["exposure_" + s.ai.exposure] || s.ai.exposure : "";
+  const quadName = q => L["q_" + q] || q;
+  const avg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+
+  // ---------- tooltip ----------
+  const tip = document.getElementById("tip");
+  function showTip(html, ev) {
+    tip.innerHTML = html; tip.style.opacity = 1;
+    const r = tip.getBoundingClientRect();
+    let x = ev.clientX + 14, y = ev.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = ev.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = ev.clientY - r.height - 14;
+    tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+  }
+  const hideTip = () => { tip.style.opacity = 0; };
+  function skillTip(s) {
+    const ai = s.ai || {};
+    return `<strong>${esc(s.label)}</strong>${esc(areaLabel[s.area] || "")}<br>` +
+      `${esc(L.level)}: ${s.level}${s.target_level != null ? " → " + s.target_level : ""}<br>` +
+      (ai.exposure ? `${esc(L.exposure)}: ${esc(expo(s))} (${ai.score})${ai.horizon ? ", " + esc(ai.horizon) : ""}<br>` : "") +
+      (s.quadrant ? `${esc(L.quadrant)}: ${esc(quadName(s.quadrant))}<br>` : "") +
+      (ai.rationale ? `<span style="opacity:.8">${esc(ai.rationale)}</span>` : "");
+  }
+
+  // ---------- radar ----------
+  function radar() {
+    const ids = areas.map(a => a.id);
+    if (ids.length < 3) return "";
+    const cur = ids.map(id => avg(held.filter(s => s.area === id).map(s => s.level)));
+    const tgt = ids.map(id => avg(skills.filter(s => s.area === id).map(s => s.target_level != null ? s.target_level : s.level)));
+    const W = 520, H = 420, cx = W / 2, cy = H / 2, R = 150, n = ids.length;
+    const pt = (i, v) => { const a = -Math.PI / 2 + i * 2 * Math.PI / n; return [cx + Math.cos(a) * R * v / 5, cy + Math.sin(a) * R * v / 5]; };
+    let g = "";
+    for (let k = 1; k <= 5; k++) g += `<polygon points="${ids.map((_, i) => pt(i, k).join(",")).join(" ")}" fill="none" stroke="var(--grid)" stroke-width="1"/>`;
+    ids.forEach((_, i) => { const [x, y] = pt(i, 5); g += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--grid)"/>`; });
+    for (let k = 1; k <= 5; k++) { const [x, y] = pt(0, k); g += `<text x="${x + 4}" y="${y + 3}" font-size="10">${k}</text>`; }
+    const poly = (vals, color, dash, fill) => `<polygon points="${vals.map((v, i) => pt(i, v).join(",")).join(" ")}" fill="${fill}" fill-opacity=".14" stroke="${color}" stroke-width="2" ${dash ? 'stroke-dasharray="6 4"' : ""} stroke-linejoin="round"/>`;
+    g += poly(tgt, "var(--s2)", true, "none");
+    g += poly(cur, "var(--s1)", false, "var(--s1)");
+    ids.forEach((id, i) => {
+      const [x, y] = pt(i, cur[i]);
+      const t = `<strong>${esc(areaLabel[id])}</strong>${esc(L.current)}: ${fmt(cur[i])}<br>${esc(L.target)}: ${fmt(tgt[i])}`;
+      g += `<g class="mark" tabindex="0" data-tip="${esc(t)}"><circle cx="${x}" cy="${y}" r="14" fill="transparent"/><circle cx="${x}" cy="${y}" r="4.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/></g>`;
+      const [lx, ly] = pt(i, 5.9);
+      const anchor = Math.abs(lx - cx) < 8 ? "middle" : (lx > cx ? "start" : "end");
+      g += `<text class="lbl" x="${lx}" y="${ly + 4}" text-anchor="${anchor}">${esc(areaLabel[id])}</text>`;
+    });
+    const table = `<table class="hidden"><thead><tr><th>${esc(L.area)}</th><th>${esc(L.current)}</th><th>${esc(L.target)}</th></tr></thead><tbody>` +
+      ids.map((id, i) => `<tr><td>${esc(areaLabel[id])}</td><td class="num">${fmt(cur[i])}</td><td class="num">${fmt(tgt[i])}</td></tr>`).join("") + "</tbody></table>";
+    return `<div class="card"><div class="card-head"><div><h2>${esc(L.radar_title)}</h2><p class="note">${esc(L.radar_note)}</p></div>` +
+      `<button data-toggle-view>${esc(L.view_table)}</button></div>` +
+      `<div class="legend"><span><i style="background:var(--s1)"></i>${esc(L.current)}</span><span><i class="dash"></i>${esc(L.target)}</span></div>` +
+      `<div class="view-chart"><svg viewBox="-40 0 600 ${H}" role="img" aria-label="${esc(L.radar_title)}">${g}</svg></div><div class="view-table">${table}</div></div>`;
+  }
+
+  // ---------- matrix ----------
+  function matrix() {
+    const pts = skills.filter(s => s.ai && typeof s.ai.score === "number");
+    const W = 520, H = 400, m = { l: 44, r: 16, t: 16, b: 44 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b;
+    const rtl = (meta.dir === "rtl");
+    const X = v => rtl ? m.l + iw - v / 100 * iw : m.l + v / 100 * iw;
+    const Y = v => m.t + ih - v / 5 * ih;
+    const qx = rtl ? [X(100), X(50)] : [X(0), X(50)];
+    let g = "";
+    const quad = (x, y, w, h, fill, q) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${fill}" rx="6"/>`;
+    const half = iw / 2, hh = ih * 2.5 / 5, lh = ih * 2.5 / 5;
+    // top = level >= 3 (y from 5 to 3), bottom = level < 3
+    const leftQ = rtl ? ["amplify", "delegate"] : ["double_down", "develop"];
+    const rightQ = rtl ? ["double_down", "develop"] : ["amplify", "delegate"];
+    const tint = { double_down: "var(--q-dd)", amplify: "var(--q-am)", delegate: "var(--q-de)", develop: "var(--q-dv)" };
+    g += quad(m.l, m.t, half - 1, hh - 1, tint[leftQ[0]]) + quad(m.l + half + 1, m.t, half - 1, hh - 1, tint[rightQ[0]]);
+    g += quad(m.l, m.t + hh + 1, half - 1, lh - 1, tint[leftQ[1]]) + quad(m.l + half + 1, m.t + hh + 1, half - 1, lh - 1, tint[rightQ[1]]);
+    // quadrant captions sit at the inline-start edge of each quadrant (left in LTR, right in RTL)
+    const qa = rtl ? "end" : "start";
+    const qtext = (q, x, y) => `<text class="qlbl" x="${x}" y="${y}" text-anchor="${qa}">${esc(quadName(q))}</text><text class="qhint" x="${x}" y="${y + 14}" text-anchor="${qa}">${esc(L["q_" + q + "_hint"] || "")}</text>`;
+    const lx = rtl ? m.l + half - 10 : m.l + 10, rx = rtl ? m.l + iw - 10 : m.l + half + 11;
+    g += qtext(leftQ[0], lx, m.t + 20) + qtext(rightQ[0], rx, m.t + 20);
+    g += qtext(leftQ[1], lx, m.t + ih - 22) + qtext(rightQ[1], rx, m.t + ih - 22);
+    for (let k = 0; k <= 5; k++) g += `<text x="${m.l - 10}" y="${Y(k) + 4}" text-anchor="end">${k}</text>`;
+    [0, 25, 50, 75, 100].forEach(v => g += `<text x="${X(v)}" y="${H - m.b + 18}" text-anchor="middle">${v}</text>`);
+    g += `<text x="${m.l + iw / 2}" y="${H - 6}" text-anchor="middle">${esc(L.axis_exposure)} →</text>`;
+    g += `<text transform="translate(12 ${m.t + ih / 2}) rotate(-90)" text-anchor="middle">${esc(L.axis_level)} →</text>`;
+    // jitter identical positions slightly so dots do not hide each other
+    const seen = {}, dotsXY = [];
+    const ranked = pts.slice().sort((a, b) => (b.level - a.level) || (b.ai.score - a.ai.score));
+    const labelled = new Set(ranked.filter(s => !s.emerging).slice(0, 8).map(s => s.id));
+    pts.forEach(s => {
+      const key = Math.round(s.ai.score / 4) + ":" + s.level;
+      const k = seen[key] = (seen[key] || 0) + 1;
+      const off = (k - 1) * 7 * (k % 2 ? 1 : -1);
+      const x = X(s.ai.score) + off, y = Y(s.level);
+      const dot = s.emerging
+        ? `<circle cx="${x}" cy="${y}" r="5.5" fill="var(--surface)" stroke="var(--s2)" stroke-width="2"/>`
+        : `<circle cx="${x}" cy="${y}" r="5.5" fill="var(--s1)" stroke="var(--surface)" stroke-width="2"/>`;
+      g += `<g class="mark" tabindex="0" data-tip="${esc(skillTip(s))}"><circle cx="${x}" cy="${y}" r="13" fill="transparent"/>${dot}</g>`;
+      dotsXY.push([x, y, s]);
+    });
+    // selective direct labels with greedy collision avoidance
+    const boxes = dotsXY.map(([x, y]) => [x - 6, y - 6, x + 6, y + 6]);
+    const hit = b => boxes.some(o => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]);
+    const textW = t => t.length * 6.2;
+    dotsXY.filter(d => labelled.has(d[2].id)).sort((a, b) => b[2].level - a[2].level).forEach(([x, y, s]) => {
+      const w = textW(s.label);
+      const tries = [[9, -8, "start"], [9, 16, "start"], [-9, -8, "end"], [-9, 16, "end"], [0, -12, "middle"], [0, 22, "middle"]];
+      for (const [dx, dy, anc] of tries) {
+        const a = rtl ? (anc === "start" ? "end" : anc === "end" ? "start" : anc) : anc;
+        const ddx = rtl ? -dx : dx;
+        const x0 = a === "start" ? x + ddx : a === "end" ? x + ddx - w : x - w / 2;
+        const b = [x0, y + dy - 11, x0 + w, y + dy + 3];
+        if (b[0] < m.l || b[2] > W - m.r || hit(b)) continue;
+        boxes.push(b);
+        g += `<text class="lbl" x="${x + ddx}" y="${y + dy}" text-anchor="${a}">${esc(s.label)}</text>`;
+        break;
+      }
+    });
+    return `<div class="card"><div class="card-head"><div><h2>${esc(L.matrix_title)}</h2><p class="note">${esc(L.matrix_note)}</p></div></div>` +
+      `<div class="legend"><span><i style="background:var(--s1);width:10px;height:10px;border-radius:50%"></i>${esc(L.current)}</span>` +
+      (emerging.length ? `<span><i style="border:2px solid var(--s2);width:10px;height:10px;border-radius:50%;background:none"></i>${esc(L.emerging_title)}</span>` : "") + `</div>` +
+      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(L.matrix_title)}">${g}</svg></div>`;
+  }
+
+  // ---------- roadmap ----------
+  function roadmap() {
+    const r = DATA.roadmap || {};
+    const lbl = Object.fromEntries(skills.map(s => [s.id, s.label]));
+    const col = k => `<div class="col"><h3>${esc(L[k])}</h3>` + (r[k] || []).map(mv =>
+      `<div class="move"><h4>${esc(mv.title)}</h4><p>${esc(mv.why)}</p>` +
+      (mv.actions && mv.actions.length ? `<ol>${mv.actions.map(a => `<li>${esc(a)}</li>`).join("")}</ol>` : "") +
+      `<div class="chips">${(mv.skills || []).map(id => `<span class="chip">${esc(lbl[id] || id)}</span>`).join("")}` +
+      (mv.effort ? `<span class="chip">${esc(L.effort)}: ${esc(L["effort_" + mv.effort] || mv.effort)}</span>` : "") + `</div></div>`).join("") + `</div>`;
+    return `<section class="card"><h2 style="margin-bottom:14px">${esc(L.roadmap_title)}</h2><div class="roadmap">${col("m6")}${col("m12")}${col("m36")}</div></section>`;
+  }
+
+  // ---------- stop doing + emerging ----------
+  function lists() {
+    const stop = DATA.stop_doing || [];
+    if (!stop.length && !emerging.length) return "";
+    return `<section class="list2">` +
+      `<div class="card"><h2>${esc(L.stop_doing_title)}</h2>${stop.map(s => `<div class="item"><strong>${esc(s.title)}</strong><span>${esc(s.how)}</span></div>`).join("")}</div>` +
+      `<div class="card"><h2>${esc(L.emerging_title)}</h2>${emerging.map(s => `<div class="item"><strong>${esc(s.label)}${s.target_level != null ? ` <span class="chip">${esc(L.target)}: ${s.target_level}</span>` : ""}</strong><span>${esc((s.ai && s.ai.rationale) || "")}</span></div>`).join("")}</div>` +
+      `</section>`;
+  }
+
+  // ---------- changes ----------
+  function changes() {
+    const p = DATA.previous;
+    if (!p || !p.levels) return "";
+    const rows = held.filter(s => p.levels[s.id] != null && p.levels[s.id] !== s.level)
+      .map(s => ({ s, d: s.level - p.levels[s.id] })).sort((a, b) => Math.abs(b.d) - Math.abs(a.d));
+    const added = held.filter(s => p.levels[s.id] == null);
+    if (!rows.length && !added.length) return "";
+    return `<section class="card"><h2>${esc(L.changes_title)}</h2><p class="note">${esc(L.previous)}: ${esc(fmtDate(p.date))}</p><div class="tablewrap"><table>` +
+      `<thead><tr><th>${esc(L.skill)}</th><th>${esc(L.previous)}</th><th>${esc(L.level)}</th><th>${esc(L.delta)}</th></tr></thead><tbody>` +
+      rows.map(({ s, d }) => `<tr><td>${esc(s.label)}</td><td class="num">${p.levels[s.id]}</td><td class="num">${s.level}</td><td class="num ${d > 0 ? "up" : "down"}">${d > 0 ? "▲ +" : "▼ "}${d}</td></tr>`).join("") +
+      added.map(s => `<tr><td>${esc(s.label)}</td><td class="num">·</td><td class="num">${s.level}</td><td class="num up">▲ ${esc(L.new)}</td></tr>`).join("") +
+      `</tbody></table></div></section>`;
+  }
+
+  // ---------- table ----------
+  let filter = "all", sortKey = "level", sortDir = -1;
+  function tableRows() {
+    const rows = held.filter(s => filter === "all" || s.area === filter);
+    const val = (s, k) => k === "exposure" ? (s.ai ? s.ai.score : -1) : k === "area" ? (areaLabel[s.area] || "") : k === "skill" ? s.label : k === "quadrant" ? quadName(s.quadrant || "") : s[k];
+    rows.sort((a, b) => { const x = val(a, sortKey), y = val(b, sortKey); return (x > y ? 1 : x < y ? -1 : 0) * sortDir; });
+    return rows.map(s => `<tr>
+      <td><strong>${esc(s.label)}</strong><div class="ev">${esc(areaLabel[s.area] || "")}</div></td>
+      <td class="num"><span class="dots" aria-label="${s.level}/5">${"<b>●</b>".repeat(s.level)}${"<s>●</s>".repeat(5 - s.level)}</span>${s.target_level != null && s.target_level !== s.level ? ` <span class="ev">→ ${s.target_level}</span>` : ""}</td>
+      <td>${s.ai ? `${esc(expo(s))} <span class="ev">${s.ai.score}${s.ai.horizon ? " · " + esc(s.ai.horizon) : ""}</span>` : ""}</td>
+      <td>${s.quadrant ? `<span class="chip q">${esc(quadName(s.quadrant))}</span>` : ""}</td>
+      <td class="ev">${esc(L["conf_" + s.confidence] || s.confidence || "")}</td>
+      <td class="ev">${(s.evidence || []).map(esc).join("<br>")}</td></tr>`).join("");
+  }
+  function table() {
+    const cols = [["skill", L.skill], ["level", L.level], ["exposure", L.exposure], ["quadrant", L.quadrant], ["confidence", L.confidence], ["", L.evidence]];
+    return `<section class="card"><h2 style="margin-bottom:12px">${esc(L.table_title)}</h2>` +
+      `<div class="filters" role="group"><button aria-pressed="true" data-filter="all">${esc(L.filter_all)}</button>` +
+      areas.map(a => `<button aria-pressed="false" data-filter="${esc(a.id)}">${esc(a.label)}</button>`).join("") + `</div>` +
+      `<div class="tablewrap"><table><thead><tr>${cols.map(([k, l]) => `<th ${k ? `data-sort="${k}"` : ""}>${esc(l)}${k === sortKey ? (sortDir < 0 ? " ↓" : " ↑") : ""}</th>`).join("")}</tr></thead>` +
+      `<tbody id="rows">${tableRows()}</tbody></table></div></section>`;
+  }
+
+  // ---------- page ----------
+  const s = DATA.summary || {};
+  const exposed = held.filter(x => x.ai && x.ai.exposure === "automate").length;
+  const html = `
+    <header class="top">
+      <div><p class="eyebrow">${esc(L.title)} · ${esc(L.generated_on)} ${esc(fmtDate(meta.date))}</p>
+        <h1>${esc(meta.person_headline || L.title)}</h1></div>
+      <div class="tools"><button id="theme" aria-label="${esc(L.theme)}">◐ ${esc(L.theme)}</button><button onclick="print()">${esc(L.print)}</button></div>
+    </header>
+    <div class="hero">
+      <div class="card"><p class="headline">${esc(s.headline || "")}</p>
+        <h2 style="font-size:14px;color:var(--text-2)">${esc(L.key_insights)}</h2>
+        <ul>${(s.key_insights || []).map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>
+      <div class="card"><h2>${esc(L.positioning)}</h2><p>${esc(s.positioning || "")}</p></div>
+    </div>
+    <div class="stats">
+      <div class="card stat"><div class="v">${held.length}</div><div class="k">${esc(L.stat_skills)}</div></div>
+      <div class="card stat"><div class="v">${fmt(avg(held.map(x => x.level)))}</div><div class="k">${esc(L.stat_avg_level)}</div></div>
+      <div class="card stat"><div class="v">${held.length ? Math.round(exposed / held.length * 100) : 0}%</div><div class="k">${esc(L.stat_exposed)}</div></div>
+      <div class="card stat"><div class="v">${emerging.length}</div><div class="k">${esc(L.stat_emerging)}</div></div>
+    </div>
+    <section class="grid2">${radar()}${matrix()}</section>
+    ${roadmap()}
+    ${lists()}
+    ${changes()}
+    ${table()}
+    <footer class="card"><h2>${esc(L.method_title)}</h2><p>${esc(meta.method || "")}</p>${sources()}<p>${esc(L.disclaimer)}</p></footer>`;
+
+  function sources() {
+    const all = new Map();
+    skills.forEach(s => ((s.ai && s.ai.sources) || []).forEach(src => src && src.url && all.set(src.url, src.title || src.url)));
+    if (!all.size) return "";
+    return `<ul>${[...all].map(([u, t]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a></li>`).join("")}</ul>`;
+  }
+
+  const app = document.getElementById("app");
+  app.innerHTML = html;
+
+  // ---------- interactions ----------
+  app.addEventListener("mousemove", e => { const m = e.target.closest("[data-tip]"); m ? showTip(m.dataset.tip, e) : hideTip(); });
+  app.addEventListener("mouseleave", hideTip);
+  app.addEventListener("focusin", e => { const m = e.target.closest("[data-tip]"); if (m) { const r = m.getBoundingClientRect(); showTip(m.dataset.tip, { clientX: r.right, clientY: r.bottom }); } });
+  app.addEventListener("focusout", hideTip);
+  app.addEventListener("click", e => {
+    const f = e.target.closest("[data-filter]");
+    if (f) {
+      filter = f.dataset.filter;
+      app.querySelectorAll("[data-filter]").forEach(b => b.setAttribute("aria-pressed", String(b === f)));
+      document.getElementById("rows").innerHTML = tableRows();
+    }
+    const h = e.target.closest("[data-sort]");
+    if (h) {
+      const k = h.dataset.sort; sortDir = (k === sortKey) ? -sortDir : -1; sortKey = k;
+      app.querySelectorAll("[data-sort]").forEach(th => th.textContent = th.textContent.replace(/ [↓↑]$/, "") + (th.dataset.sort === sortKey ? (sortDir < 0 ? " ↓" : " ↑") : ""));
+      document.getElementById("rows").innerHTML = tableRows();
+    }
+    const v = e.target.closest("[data-toggle-view]");
+    if (v) {
+      const card = v.closest(".card");
+      const chart = card.querySelector(".view-chart"), tbl = card.querySelector(".view-table table");
+      const showTable = !chart.classList.contains("hidden");
+      chart.classList.toggle("hidden", showTable); tbl.classList.toggle("hidden", !showTable);
+      v.textContent = showTable ? L.view_chart : L.view_table;
+    }
+  });
+  document.getElementById("theme").addEventListener("click", () => {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("cc-theme", root.dataset.theme); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

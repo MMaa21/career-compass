@@ -1,0 +1,357 @@
+{
+ "meta": {
+  "schema_version": 1,
+  "date": "2026-12-01",
+  "lang": "ar",
+  "dir": "rtl",
+  "mode": "quick",
+  "person_headline": "ممرضة رعاية مركزة، 10 سنوات (ملف توضيحي)",
+  "web_research": false,
+  "method": "ملف شخصي خيالي لعرض التخطيط من اليمين إلى اليسار."
+ },
+ "labels": {
+  "title": "بوصلة المسار المهني",
+  "generated_on": "تاريخ الإنشاء",
+  "key_insights": "أهم الاستنتاجات",
+  "positioning": "موقعك المهني",
+  "stat_skills": "مهارات تم تقييمها",
+  "stat_avg_level": "متوسط المستوى",
+  "stat_exposed": "معرّضة بشدة للذكاء الاصطناعي",
+  "stat_emerging": "مهارات ناشئة",
+  "radar_title": "المهارات حسب المجال",
+  "radar_note": "متوسط المستوى لكل مجال اليوم والهدف بعد 36 شهرًا (من 0 إلى 5).",
+  "current": "اليوم",
+  "target": "الهدف",
+  "matrix_title": "المستوى مقابل التعرض للذكاء الاصطناعي",
+  "matrix_note": "كل نقطة تمثل مهارة. مرّر المؤشر للتفاصيل.",
+  "axis_exposure": "التعرض للذكاء الاصطناعي",
+  "axis_level": "مستواك",
+  "q_double_down": "عزّز",
+  "q_amplify": "ضاعف بالذكاء الاصطناعي",
+  "q_delegate": "فوّض",
+  "q_develop": "استثمر",
+  "q_double_down_hint": "قوية ويصعب أتمتتها",
+  "q_amplify_hint": "قوية لكن الذكاء الاصطناعي يتقدم: وجّهه أنت",
+  "q_delegate_hint": "دع الذكاء الاصطناعي ينفذ وتحقق من النتيجة",
+  "q_develop_hint": "قيّمة وإنسانية: استثمر فيها",
+  "roadmap_title": "خارطة الطريق",
+  "m6": "6 أشهر",
+  "m12": "12 شهرًا",
+  "m36": "36 شهرًا",
+  "effort": "الجهد",
+  "effort_low": "منخفض",
+  "effort_medium": "متوسط",
+  "effort_high": "مرتفع",
+  "stop_doing_title": "توقف عن",
+  "emerging_title": "مهارات ناشئة لبنائها",
+  "changes_title": "ما الذي تغيّر",
+  "previous": "السابق",
+  "delta": "التغيير",
+  "new": "جديدة",
+  "table_title": "كل المهارات",
+  "filter_all": "الكل",
+  "skill": "المهارة",
+  "area": "المجال",
+  "level": "المستوى",
+  "exposure": "التعرض",
+  "horizon": "الأفق",
+  "confidence": "الموثوقية",
+  "evidence": "الأدلة",
+  "quadrant": "الربع",
+  "exposure_automate": "قابلة للأتمتة",
+  "exposure_augment": "قابلة للتعزيز",
+  "exposure_human_core": "إنسانية أساسًا",
+  "conf_high": "عالية",
+  "conf_medium": "متوسطة",
+  "conf_low": "منخفضة",
+  "method_title": "المنهجية والحدود",
+  "disclaimer": "أداة للتأمل وليست تنبؤًا. التقديرات تحمل قدرًا من عدم اليقين.",
+  "theme": "المظهر",
+  "print": "طباعة",
+  "view_table": "جدول",
+  "view_chart": "رسم"
+ },
+ "areas": [
+  {
+   "id": "clinical",
+   "label": "الرعاية السريرية"
+  },
+  {
+   "id": "docs",
+   "label": "التوثيق والبيانات"
+  },
+  {
+   "id": "people",
+   "label": "المرضى والفريق"
+  },
+  {
+   "id": "ai",
+   "label": "الأدوات الرقمية"
+  }
+ ],
+ "skills": [
+  {
+   "id": "patient_assessment",
+   "label": "تقييم المرضى",
+   "area": "clinical",
+   "type": "domain",
+   "level": 5,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "human_core",
+    "score": 15,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "double_down",
+   "target_level": 5
+  },
+  {
+   "id": "critical_care",
+   "label": "التدخل في الحالات الحرجة",
+   "area": "clinical",
+   "type": "domain",
+   "level": 4,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "human_core",
+    "score": 10,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "double_down",
+   "target_level": 5
+  },
+  {
+   "id": "care_notes",
+   "label": "كتابة ملاحظات الرعاية",
+   "area": "docs",
+   "type": "domain",
+   "level": 4,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "automate",
+    "score": 80,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "amplify",
+   "target_level": 3
+  },
+  {
+   "id": "shift_reports",
+   "label": "تقارير تسليم المناوبة",
+   "area": "docs",
+   "type": "domain",
+   "level": 3,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "automate",
+    "score": 72,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "amplify",
+   "target_level": 3
+  },
+  {
+   "id": "scheduling",
+   "label": "جدولة المناوبات",
+   "area": "docs",
+   "type": "domain",
+   "level": 2,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "automate",
+    "score": 78,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "delegate",
+   "target_level": 1
+  },
+  {
+   "id": "family_comm",
+   "label": "التواصل مع العائلات",
+   "area": "people",
+   "type": "domain",
+   "level": 4,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "human_core",
+    "score": 12,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "double_down",
+   "target_level": 5
+  },
+  {
+   "id": "mentoring",
+   "label": "توجيه الممرضين الجدد",
+   "area": "people",
+   "type": "domain",
+   "level": 2,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "human_core",
+    "score": 18,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "develop",
+   "target_level": 4
+  },
+  {
+   "id": "clinical_ai",
+   "label": "استخدام أنظمة دعم القرار السريري",
+   "area": "ai",
+   "type": "domain",
+   "level": 1,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [
+    "مثال توضيحي"
+   ],
+   "emerging": false,
+   "ai": {
+    "exposure": "augment",
+    "score": 45,
+    "horizon": "2-5y",
+    "rationale": "تقدير توضيحي.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "develop",
+   "target_level": 4
+  },
+  {
+   "id": "ai_review",
+   "label": "مراجعة مخرجات الذكاء الاصطناعي الطبية",
+   "area": "ai",
+   "type": "domain",
+   "level": 0,
+   "confidence": "medium",
+   "frequency": "daily",
+   "evidence": [],
+   "emerging": true,
+   "ai": {
+    "exposure": "human_core",
+    "score": 30,
+    "horizon": "2-5y",
+    "rationale": "التحقق من التوصيات الآلية يصبح مسؤولية تمريضية أساسية.",
+    "confidence": "medium",
+    "sources": []
+   },
+   "quadrant": "develop",
+   "target_level": 4
+  }
+ ],
+ "summary": {
+  "headline": "قيمتك في الحكم السريري والتواصل الإنساني، والذكاء الاصطناعي سيحرر وقتك من التوثيق.",
+  "key_insights": [
+   "نحو 30% من وقتك يذهب إلى التوثيق القابل للأتمتة.",
+   "تقييم المرضى والتواصل مع العائلات هما أقوى نقاطك وأصعبها على الأتمتة."
+  ],
+  "positioning": "ممرضة خبيرة تقود الرعاية وتشرف على أدوات الذكاء الاصطناعي بدل أن تُدار بها."
+ },
+ "roadmap": {
+  "m6": [
+   {
+    "title": "استخدم التوثيق الصوتي المدعوم بالذكاء الاصطناعي",
+    "why": "أعلى مهمة تعرضًا وأكثرها استهلاكًا للوقت.",
+    "actions": [
+     "جرّب الأداة في مناوبة واحدة أسبوعيًا",
+     "أنشئ قائمة تحقق للمراجعة"
+    ],
+    "skills": [
+     "care_notes",
+     "ai_review"
+    ],
+    "effort": "low"
+   }
+  ],
+  "m12": [
+   {
+    "title": "برنامج توجيه للممرضين الجدد",
+    "why": "مهارة إنسانية نادرة ومطلوبة.",
+    "actions": [
+     "رافق ممرضًا جديدًا كل ربع سنة"
+    ],
+    "skills": [
+     "mentoring"
+    ],
+    "effort": "medium"
+   }
+  ],
+  "m36": [
+   {
+    "title": "دور قيادي في التمريض الرقمي",
+    "why": "يجمع خبرتك السريرية مع الأدوات الجديدة.",
+    "actions": [
+     "شارك في لجنة اعتماد الأنظمة الذكية"
+    ],
+    "skills": [
+     "clinical_ai",
+     "patient_assessment"
+    ],
+    "effort": "high"
+   }
+  ]
+ },
+ "stop_doing": [
+  {
+   "title": "إعداد الجداول يدويًا",
+   "how": "فوّضها لأداة جدولة وراجع النتيجة فقط."
+  }
+ ]
+}

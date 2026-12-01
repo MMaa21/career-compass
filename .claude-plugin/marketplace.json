@@ -1,0 +1,14 @@
+{
+  "name": "career-compass",
+  "owner": {
+    "name": "career-compass contributors"
+  },
+  "description": "Career Compass: assess your work skills from Claude Code memory and plan what to focus on in the age of AI.",
+  "plugins": [
+    {
+      "name": "career-compass",
+      "source": "./",
+      "description": "Assess your work skills from your Claude Code memory and plan what to focus on in the age of AI."
+    }
+  ]
+}

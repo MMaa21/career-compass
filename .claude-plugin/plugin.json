@@ -1,0 +1,10 @@
+{
+  "name": "career-compass",
+  "version": "0.1.0",
+  "description": "Reads your Claude Code memory, builds a personal knowledge base of your work, runs an adaptive quiz on your skills and maps which ones AI will automate, amplify or leave to you. Outputs a Markdown report and a visual page, in any language.",
+  "author": {
+    "name": "career-compass contributors"
+  },
+  "license": "MIT",
+  "keywords": ["career", "skills", "ai-impact", "self-assessment", "knowledge-base", "quiz"]
+}
