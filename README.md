@@ -17,11 +17,9 @@ Career Compass is a [Claude Code](https://code.claude.com) plugin. It reads what
 In Claude Code:
 
 ```
-/plugin marketplace add <owner>/career-compass
+/plugin marketplace add MMaa21/career-compass
 /plugin install career-compass@career-compass
 ```
-
-Replace `<owner>` with the GitHub account that hosts the repository.
 
 ## Use
 
