@@ -14,7 +14,8 @@ Fields are marked with the agent that fills them: **M** skill-mapper, **A** ai-i
     "mode": "quick",                 // M: quiz mode
     "person_headline": "...",        // M: one line, e.g. "Data analyst in retail, 6 years"
     "web_research": false,           // A
-    "method": "..."                  // A, R: sources and limits in one or two sentences
+    "method": "...",                 // A, R: sources and limits in one or two sentences
+    "shared": false                  // set by render.py --share, never by agents
   },
   "labels": { "...": "..." },        // R: every key listed below, in the user's language
 
@@ -92,7 +93,7 @@ Fields are marked with the agent that fills them: **M** skill-mapper, **A** ai-i
 `table_title`, `filter_all`, `skill`, `area`, `level`, `exposure`, `horizon`, `confidence`, `evidence`, `quadrant`,
 `exposure_automate`, `exposure_augment`, `exposure_human_core`,
 `conf_high`, `conf_medium`, `conf_low`,
-`method_title`, `disclaimer`, `theme`, `print`, `view_table`, `view_chart`.
+`method_title`, `disclaimer`, `theme`, `print`, `view_table`, `view_chart`, `shared_note`.
 
 Missing keys fall back to English in the page, but the report-builder must fill all of them.
 

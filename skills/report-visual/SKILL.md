@@ -25,6 +25,12 @@ Validate only:
 python3 <base>/scripts/render.py --data <assessment>/skills-map.json --check
 ```
 
+Shareable copy without personal evidence, tasks or method details:
+
+```bash
+python3 <base>/scripts/render.py --data <assessment>/skills-map.json --share --out <assessment>/report-share.html
+```
+
 Errors stop rendering (unknown ids, out-of-range levels, fewer than 3 areas). Warnings are printed and should be fixed when they are about missing labels or quadrants that break the rule.
 
 ## What the page shows

@@ -28,6 +28,15 @@ Follow `career-compass:i18n-guidelines`: every question and option in the user's
 
 Always cover the invisible part of the job (people, meetings, clients, physical work, decisions, accountability) in block 2: Claude Code memory under-represents it.
 
+## Focused mode (`--focus <skill or area>`)
+
+For a user who disagrees with a level or wants to go deeper on one topic, after a report exists:
+
+1. Match the argument to a skill or area in the current `skills-map.json` (by id or label, in any language). If ambiguous, ask which one.
+2. Ask 5 questions: 1 on recent concrete work, 1 behavioural self-rating, 2 scenarios, 1 on how they use AI for it.
+3. Log to `quiz/<YYYY-MM-DD>-focus-<id>.md`.
+4. Propose the new level with a one-line reason. Only if the user agrees, update `level`, `confidence` and `evidence` in `skills-map.json`, recompute `quadrant` with the framework rule, and offer to re-render the report.
+
 ## How to ask
 
 - **One question per turn.** Never a list of questions.

@@ -5,6 +5,8 @@ self-contained HTML template. Standard library only.
 Usage:
   python3 render.py --data skills-map.json --template ../template.html --out report.html
   python3 render.py --data skills-map.json --check   # validate only
+  python3 render.py --data skills-map.json --share --out report-share.html
+      # shareable copy: no evidence, tasks, quiz-derived notes or method details
 """
 import argparse
 import json
@@ -21,7 +23,19 @@ q_double_down q_amplify q_delegate q_develop q_double_down_hint q_amplify_hint q
 q_develop_hint roadmap_title m6 m12 m36 effort effort_low effort_medium effort_high stop_doing_title
 emerging_title changes_title previous delta new table_title filter_all skill area level exposure horizon
 confidence evidence quadrant exposure_automate exposure_augment exposure_human_core conf_high
-conf_medium conf_low method_title disclaimer theme print view_table view_chart""".split()
+conf_medium conf_low method_title disclaimer theme print view_table view_chart shared_note""".split()
+
+
+def make_shareable(d: dict) -> dict:
+    """Return a copy without personal evidence, suitable for sharing with others."""
+    d = json.loads(json.dumps(d))
+    d.pop("tasks", None)
+    for s in d.get("skills") or []:
+        s["evidence"] = []
+    meta = d.setdefault("meta", {})
+    meta["shared"] = True
+    meta["method"] = ""
+    return d
 
 
 def expected_quadrant(level: int, score: int) -> str:
@@ -94,6 +108,7 @@ def main() -> int:
     ap.add_argument("--template", default=str(Path(__file__).resolve().parent.parent / "template.html"))
     ap.add_argument("--out")
     ap.add_argument("--check", action="store_true", help="validate only")
+    ap.add_argument("--share", action="store_true", help="strip evidence and personal details")
     args = ap.parse_args()
 
     data = json.loads(Path(args.data).expanduser().read_text(encoding="utf-8"))
@@ -114,6 +129,8 @@ def main() -> int:
     if TOKEN not in tpl:
         print("error: data token not found in template", file=sys.stderr)
         return 1
+    if args.share:
+        data = make_shareable(data)
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/").replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     out = Path(args.out).expanduser()
     out.parent.mkdir(parents=True, exist_ok=True)

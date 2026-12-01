@@ -159,7 +159,8 @@ const EN = {
   exposure_automate: "Automate", exposure_augment: "Augment", exposure_human_core: "Human core",
   conf_high: "high", conf_medium: "medium", conf_low: "low",
   method_title: "Method and limits", disclaimer: "A reflection tool, not a prediction. Estimates carry uncertainty.",
-  theme: "Theme", print: "Print", view_table: "Table", view_chart: "Chart"
+  theme: "Theme", print: "Print", view_table: "Table", view_chart: "Chart",
+  shared_note: "Shareable version: personal evidence and sources of the analysis were removed."
 };
 
 (function () {
@@ -353,10 +354,10 @@ const EN = {
       <td>${s.ai ? `${esc(expo(s))} <span class="ev">${s.ai.score}${s.ai.horizon ? " · " + esc(s.ai.horizon) : ""}</span>` : ""}</td>
       <td>${s.quadrant ? `<span class="chip q">${esc(quadName(s.quadrant))}</span>` : ""}</td>
       <td class="ev">${esc(L["conf_" + s.confidence] || s.confidence || "")}</td>
-      <td class="ev">${(s.evidence || []).map(esc).join("<br>")}</td></tr>`).join("");
+      ${meta.shared ? "" : `<td class="ev">${(s.evidence || []).map(esc).join("<br>")}</td>`}</tr>`).join("");
   }
   function table() {
-    const cols = [["skill", L.skill], ["level", L.level], ["exposure", L.exposure], ["quadrant", L.quadrant], ["confidence", L.confidence], ["", L.evidence]];
+    const cols = [["skill", L.skill], ["level", L.level], ["exposure", L.exposure], ["quadrant", L.quadrant], ["confidence", L.confidence]].concat(meta.shared ? [] : [["", L.evidence]]);
     return `<section class="card"><h2 style="margin-bottom:12px">${esc(L.table_title)}</h2>` +
       `<div class="filters" role="group"><button aria-pressed="true" data-filter="all">${esc(L.filter_all)}</button>` +
       areas.map(a => `<button aria-pressed="false" data-filter="${esc(a.id)}">${esc(a.label)}</button>`).join("") + `</div>` +
@@ -373,6 +374,7 @@ const EN = {
         <h1>${esc(meta.person_headline || L.title)}</h1></div>
       <div class="tools"><button id="theme" aria-label="${esc(L.theme)}">◐ ${esc(L.theme)}</button><button onclick="print()">${esc(L.print)}</button></div>
     </header>
+    ${meta.shared ? `<p class="card note" style="margin:16px 0 0">${esc(L.shared_note)}</p>` : ""}
     <div class="hero">
       <div class="card"><p class="headline">${esc(s.headline || "")}</p>
         <h2 style="font-size:14px;color:var(--text-2)">${esc(L.key_insights)}</h2>
@@ -390,7 +392,7 @@ const EN = {
     ${lists()}
     ${changes()}
     ${table()}
-    <footer class="card"><h2>${esc(L.method_title)}</h2><p>${esc(meta.method || "")}</p>${sources()}<p>${esc(L.disclaimer)}</p></footer>`;
+    <footer class="card"><h2>${esc(L.method_title)}</h2>${meta.method ? `<p>${esc(meta.method)}</p>` : ""}${sources()}<p>${esc(L.disclaimer)}</p></footer>`;
 
   function sources() {
     const all = new Map();
